@@ -1,0 +1,250 @@
+<!doctype html>
+<html>
+<head>
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --card: #2b2b2b;
+      --border: #3c3c3c;
+      --text: #ffffff;
+      --text-dim: #b3b3b3;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 11px;
+      margin: 0;
+      padding: 16px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .header b { font-size: 12px; letter-spacing: 0.5px; }
+    .version { color: var(--text-dim); font-size: 10px; font-weight: 500; }
+
+    /* Section Styling */
+    section { margin-bottom: 20px; }
+    .section-label {
+      text-transform: uppercase;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      display: block;
+      letter-spacing: 1px;
+    }
+
+    /* Main Action */
+    .hero-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+    .btn-hero {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-hero:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-hero:active { transform: translateY(0); }
+    .btn-hero:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-hero svg { width: 14px; height: 14px; }
+
+    /* List Items */
+    .options-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .option-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .option-item:last-child { border-bottom: none; }
+    .option-item span { font-weight: 500; }
+
+    /* Custom Toggles */
+    .switch { position: relative; width: 28px; height: 16px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+      background: #444; border-radius: 20px; transition: .2s;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 12px; width: 12px;
+      left: 2px; bottom: 2px; background: white; border-radius: 50%; transition: .2s;
+    }
+    input:checked + .slider { background: var(--accent); }
+    input:checked + .slider:before { transform: translateX(12px); }
+
+    /* Toolbox Grid */
+    .toolbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-tool {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 500;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .btn-tool:hover { background: #363636; border-color: #555; }
+    .btn-tool:disabled { opacity: 0.4; cursor: not-allowed; }
+    .span-2 { grid-column: span 2; }
+
+    /* Status Bar */
+    .status-bar {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      background: #444; border-radius: 50%;
+      transition: all 0.3s;
+    }
+    .status-dot.active {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+    .status-text { color: var(--text-dim); font-size: 10px; }
+
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <b>ROOM</b>
+    <span class="version">BY HARISH</span>
+  </div>
+
+  <section>
+    <div class="hero-container">
+      <button id="runClean" class="btn-hero">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        SHAMBLES
+      </button>
+    </div>
+
+    <span class="section-label">Configuration</span>
+    <div class="options-list">
+      <div class="option-item">
+        <span>Safe Mode (Duplicate)</span>
+        <label class="switch"><input type="checkbox" id="dup" checked><span class="slider"></span></label>
+      </div>
+      <div class="option-item">
+        <span>Clean Instances & AL</span>
+        <label class="switch"><input type="checkbox" id="core" checked><span class="slider"></span></label>
+      </div>
+      <div class="option-item">
+        <span>Ungroup Wrappers</span>
+        <label class="switch"><input type="checkbox" id="ung" checked><span class="slider"></span></label>
+      </div>
+      <div class="option-item">
+        <span>Delete Hidden Layers</span>
+        <label class="switch"><input type="checkbox" id="hid" checked><span class="slider"></span></label>
+      </div>
+      <div class="option-item">
+        <span>Outline All Text</span>
+        <label class="switch"><input type="checkbox" id="txt"><span class="slider"></span></label>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">Quick Actions</span>
+    <div class="toolbox-grid">
+      <button class="btn-tool" onclick="send('rename')">Smart Rename</button>
+      <button class="btn-tool" onclick="send('unmask')">Release Masks</button>
+      <button class="btn-tool" onclick="send('rasterize')">Rasterize</button>
+      <button class="btn-tool" onclick="send('flattenOne')">Flatten Selection</button>
+      <button class="btn-tool span-2" onclick="send('flattenEach')">Flatten Individual Layers</button>
+    </div>
+  </section>
+
+  <div class="status-bar">
+    <div id="dot" class="status-dot"></div>
+    <span id="stat-txt" class="status-text">Ready to optimize</span>
+  </div>
+
+  <script>
+    const dot = document.getElementById('dot');
+    const txt = document.getElementById('stat-txt');
+    const runBtn = document.getElementById('runClean');
+
+    function setBusy(isBusy, msg = "Ready") {
+      dot.classList.toggle('active', isBusy);
+      txt.textContent = isBusy ? "Processing..." : msg;
+      document.querySelectorAll('button').forEach(b => b.disabled = isBusy);
+    }
+
+    function send(type, data = {}) {
+      setBusy(true);
+      parent.postMessage({ pluginMessage: { type, ...data } }, "*");
+    }
+
+    runBtn.onclick = () => {
+      send('clean', {
+        duplicate: document.getElementById('dup').checked,
+        detach: document.getElementById('core').checked,
+        al: document.getElementById('core').checked,
+        ungroup: document.getElementById('ung').checked,
+        hidden: document.getElementById('hid').checked,
+        text: document.getElementById('txt').checked
+      });
+    };
+
+    window.onmessage = (e) => {
+      const m = e.data.pluginMessage;
+      if (m.type === "done") setBusy(false, m.summary || "Done!");
+    };
+  </script>
+</body>
+</html>
